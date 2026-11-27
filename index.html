@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101525">
+<title>BilimSpace — Білім әлемі</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#" onclick="goHome(); return false;"><span class="brand-icon">✦</span><span>Bilim<span class="brand-accent">Space</span></span></a>
+  <div class="header-right"><span class="status-dot"></span><span>БІЛІМ АЛУ ОРТАЛЫҒЫ</span></div>
+</header>
+
+<main class="main">
+  <!-- БАСТЫ БЕТ -->
+  <section id="homeScreen" class="screen">
+    <div class="hero">
+      <div class="eyebrow"><span>✧</span> ӨЗ БІЛІМІҢДІ СЫНА</div>
+      <h1>Білімді болу —<br><span>үлкен жетістік.</span></h1>
+      <p class="hero-text">Үш бағыт. Отыз сұрақ. Әр сұраққа 15 секунд — жылдам жауап бер, серия жина, рекордыңды жаңарт!</p>
+    </div>
+
+    <div class="section-heading">
+      <div><h2>Тақырыпты таңда</h2><p>Өзіңе қызықты бағыттан баста</p></div>
+      <span class="total-count">03 БАҒЫТ</span>
+    </div>
+
+    <div class="category-grid">
+      <button class="category-card labor" onclick="startQuiz('labor')">
+        <div class="card-top"><div class="category-icon">⚒</div><span class="category-index">01</span></div>
+        <div class="card-content"><span class="category-tag">WORK & SAFETY</span><h3>Еңбек туралы</h3><p>Еңбек мәдениеті, қауіпсіздік және жұмыс ережелері.</p></div>
+        <div class="card-bottom"><span id="best-labor">10 сұрақ</span><span class="card-arrow">↗</span></div>
+      </button>
+      <button class="category-card education" onclick="startQuiz('education')">
+        <div class="card-top"><div class="category-icon">⌘</div><span class="category-index">02</span></div>
+        <div class="card-content"><span class="category-tag">EDUCATION & TECH</span><h3>Білім және интернет</h3><p>Цифрлық сауаттылық, ақпарат және онлайн білім.</p></div>
+        <div class="card-bottom"><span id="best-education">10 сұрақ</span><span class="card-arrow">↗</span></div>
+      </button>
+      <button class="category-card economy" onclick="startQuiz('economy')">
+        <div class="card-top"><div class="category-icon">◈</div><span class="category-index">03</span></div>
+        <div class="card-content"><span class="category-tag">MONEY & BUSINESS</span><h3>Экономика</h3><p>Қаржы, бюджет, нарық және кәсіпкерлік.</p></div>
+        <div class="card-bottom"><span id="best-economy">10 сұрақ</span><span class="card-arrow">↗</span></div>
+      </button>
+    </div>
+
+    <div class="info-strip">
+      <div class="info-item"><span class="info-icon">⏱</span><div><strong>15 сек</strong><small>Әр сұраққа</small></div></div>
+      <div class="info-item"><span class="info-icon">🔥</span><div><strong>Серия</strong><small>Қатарынан дұрыс — бонус</small></div></div>
+      <div class="info-item"><span class="info-icon">½</span><div><strong>50/50</strong><small>Бір ойынға бір көмек</small></div></div>
+    </div>
+  </section>
+
+  <!-- ОЙЫН -->
+  <section id="quizScreen" class="screen hidden">
+    <div class="quiz-navigation">
+      <button class="back-button" onclick="goHome()">← Басты бет</button>
+      <span id="quizCategory" class="quiz-category"></span>
+      <button id="soundBtn" class="icon-button" onclick="toggleSound()" aria-label="Дыбыс">🔊</button>
+    </div>
+
+    <div class="quiz-meta">
+      <span id="questionCounter">01 / 10</span>
+      <span id="streakCounter" class="streak">🔥 Серия: 0</span>
+      <span id="scoreCounter">Ұпай: 0</span>
+    </div>
+
+    <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+    <div class="timer-row"><div class="timer-track"><div id="timerBar" class="timer-bar"></div></div><span id="timerText" class="timer-text">15</span></div>
+
+    <div class="question-panel" id="questionPanel">
+      <div class="question-top">
+        <span class="question-label">БІЛІМДІ ТЕКСЕРУ</span>
+        <button id="lifelineBtn" class="lifeline" onclick="useLifeline()">½ 50/50</button>
+      </div>
+      <h2 id="questionText">Сұрақ мәтіні</h2>
+      <p class="answer-hint">Дұрыс жауапты таңдаңыз · пернелер: 1–4</p>
+      <div id="answersContainer" class="answers-grid"></div>
+      <div id="feedback" class="feedback" aria-live="polite"></div>
+      <button id="nextButton" class="next-button hidden" onclick="nextQuestion()">Келесі сұрақ →</button>
+    </div>
+
+    <div class="quiz-bottom"><span>BilimSpace</span><span>Әр сұрақ — жаңа мүмкіндік.</span></div>
+  </section>
+
+  <!-- НӘТИЖЕ -->
+  <section id="resultScreen" class="screen hidden">
+    <div class="result-content">
+      <div id="resultIcon" class="result-icon">🏆</div>
+      <div class="eyebrow">ТАПСЫРМА АЯҚТАЛДЫ</div>
+      <h1 id="resultTitle">Жарайсың!</h1>
+      <p id="resultDescription" class="result-description"></p>
+      <div id="stars" class="stars"></div>
+
+      <div class="result-card">
+        <div class="result-main"><span>ҰПАЙ</span><strong id="resultPoints">0</strong></div>
+        <div class="result-divider"></div>
+        <div class="result-percent"><span>ДҰРЫС ЖАУАП</span><strong id="resultScore">0/10</strong></div>
+        <div class="result-divider"></div>
+        <div class="result-percent"><span>ЕҢ ҮЗДІК СЕРИЯ</span><strong id="resultStreak">0</strong></div>
+      </div>
+      <p id="recordNote" class="record-note"></p>
+
+      <div class="result-actions">
+        <button class="restart-button" onclick="restartQuiz()">↻ Қайта өту</button>
+        <button class="home-button" onclick="goHome()">Басты бетке оралу</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><span>© 2026 BilimSpace</span><span>БІЛІМ — БОЛАШАҚТЫҢ КІЛТІ</span></footer>
+<div id="popLayer" class="pop-layer" aria-hidden="true"></div>
+<script src="script.js"></script>
+</body>
+</html>
